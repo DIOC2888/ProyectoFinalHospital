@@ -1,0 +1,364 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="ReporteCitaIndividual" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="9bb1dbab-a9d9-4252-8052-fcf432f2689d">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="SIGAH"/>
+	<parameter name="ID_CITA" class="java.lang.Integer">
+		<description><![CDATA[Ingrese el ID de la cita médica]]></description>
+		<defaultValueExpression><![CDATA[1]]></defaultValueExpression>
+	</parameter>
+	<query language="SQL"><![CDATA[SELECT
+    c.id_cita,
+    CONCAT(p.nombres, ' ', p.apellidos) AS paciente,
+    p.documento,
+    p.telefono,
+    p.direccion,
+    p.fecha_nacimiento,
+    CONCAT(m.nombres, ' ', m.apellidos) AS medico,
+    m.codigo_medico,
+    e.nombre AS especialidad,
+    c.fecha_hora,
+    c.motivo,
+    c.estado,
+    c.observaciones
+FROM administracion.cita c
+JOIN administracion.paciente p
+    ON c.id_paciente = p.id_paciente
+JOIN administracion.medico m
+    ON c.id_medico = m.id_medico
+JOIN catalogos.especialidad e
+    ON m.id_especialidad = e.id_especialidad
+WHERE c.id_cita = $P{ID_CITA};]]></query>
+	<field name="id_cita" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="id_cita"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_cita"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cita"/>
+	</field>
+	<field name="paciente" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="paciente"/>
+		<property name="com.jaspersoft.studio.field.label" value="paciente"/>
+	</field>
+	<field name="documento" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="documento"/>
+		<property name="com.jaspersoft.studio.field.label" value="documento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="paciente"/>
+	</field>
+	<field name="telefono" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="telefono"/>
+		<property name="com.jaspersoft.studio.field.label" value="telefono"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="paciente"/>
+	</field>
+	<field name="direccion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="direccion"/>
+		<property name="com.jaspersoft.studio.field.label" value="direccion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="paciente"/>
+	</field>
+	<field name="fecha_nacimiento" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_nacimiento"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_nacimiento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="paciente"/>
+	</field>
+	<field name="medico" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="medico"/>
+		<property name="com.jaspersoft.studio.field.label" value="medico"/>
+	</field>
+	<field name="codigo_medico" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codigo_medico"/>
+		<property name="com.jaspersoft.studio.field.label" value="codigo_medico"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="medico"/>
+	</field>
+	<field name="especialidad" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="especialidad"/>
+		<property name="com.jaspersoft.studio.field.label" value="especialidad"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="especialidad"/>
+	</field>
+	<field name="fecha_hora" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_hora"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_hora"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cita"/>
+	</field>
+	<field name="motivo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="motivo"/>
+		<property name="com.jaspersoft.studio.field.label" value="motivo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cita"/>
+	</field>
+	<field name="estado" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="estado"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cita"/>
+	</field>
+	<field name="observaciones" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="observaciones"/>
+		<property name="com.jaspersoft.studio.field.label" value="observaciones"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cita"/>
+	</field>
+	<group name="id_cita">
+		<expression><![CDATA[$F{id_cita}]]></expression>
+	</group>
+	<group name="paciente">
+		<expression><![CDATA[$F{paciente}]]></expression>
+	</group>
+	<group name="documento">
+		<expression><![CDATA[$F{documento}]]></expression>
+	</group>
+	<group name="telefono">
+		<expression><![CDATA[$F{telefono}]]></expression>
+	</group>
+	<group name="direccion">
+		<expression><![CDATA[$F{direccion}]]></expression>
+	</group>
+	<group name="fecha_nacimiento">
+		<expression><![CDATA[$F{fecha_nacimiento}]]></expression>
+	</group>
+	<group name="medico">
+		<expression><![CDATA[$F{medico}]]></expression>
+	</group>
+	<group name="codigo_medico">
+		<expression><![CDATA[$F{codigo_medico}]]></expression>
+	</group>
+	<group name="especialidad">
+		<expression><![CDATA[$F{especialidad}]]></expression>
+	</group>
+	<group name="fecha_hora">
+		<expression><![CDATA[$F{fecha_hora}]]></expression>
+	</group>
+	<group name="motivo">
+		<expression><![CDATA[$F{motivo}]]></expression>
+	</group>
+	<group name="estado">
+		<expression><![CDATA[$F{estado}]]></expression>
+	</group>
+	<group name="observaciones">
+		<expression><![CDATA[$F{observaciones}]]></expression>
+	</group>
+	<background splitType="Stretch"/>
+	<title height="101" splitType="Stretch">
+		<element kind="staticText" uuid="af2bf36c-ef7c-41d6-88f6-54bb543d4951" x="0" y="0" width="555" height="40" forecolor="#163F55" fontSize="28.0" bold="true" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<text><![CDATA[SIGAH]]></text>
+		</element>
+		<element kind="staticText" uuid="c7e5b82e-72ab-426f-abd6-8bce2f5fb12f" x="0" y="35" width="555" height="20" forecolor="#163F55" fontSize="12.0" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<text><![CDATA[Sistema de Gestión Administrativa Hospitalaria]]></text>
+		</element>
+		<element kind="staticText" uuid="ee5d7ae5-be8c-46a7-997c-9e115e10a8ac" x="0" y="60" width="555" height="25" forecolor="#163F55" fontSize="16.0" bold="true" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<text><![CDATA[Reporte individual de cita médica]]></text>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</title>
+	<pageHeader splitType="Stretch">
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</pageHeader>
+	<columnHeader splitType="Stretch">
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</columnHeader>
+	<detail>
+		<band height="500" splitType="Stretch">
+			<element kind="staticText" uuid="56cac3ad-15df-47c9-b0e4-edf8ac2e2817" x="0" y="0" width="80" height="30" fontSize="14.0">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<text><![CDATA[Cita N.º]]></text>
+			</element>
+			<element kind="textField" uuid="2d2923d3-f2d1-40fd-849c-6cdc71b20ad4" x="80" y="0" width="100" height="30" fontSize="14.0">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<expression><![CDATA[$F{id_cita}]]></expression>
+			</element>
+			<element kind="textField" uuid="c8ccf106-7ad0-4489-87c1-dd1b16fc6386" x="355" y="0" width="200" height="30" forecolor="#CA8A04" fontSize="14.0" bold="true">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<expression><![CDATA[$F{estado}]]></expression>
+			</element>
+			<element kind="staticText" uuid="abcc0c02-b387-4480-b8f2-3a60bdadea8d" x="0" y="40" width="555" height="25" forecolor="#FFFFFF" backcolor="#163F55" mode="Opaque" fontSize="12.0" bold="true">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<text><![CDATA[Datos del paciente]]></text>
+			</element>
+			<element kind="textField" uuid="be449670-a7cf-4f82-8423-429dd86bb0da" x="10" y="90" width="260" height="25" fontSize="11.0">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<expression><![CDATA[$F{paciente}]]></expression>
+			</element>
+			<element kind="textField" uuid="246c5a36-ed57-4328-82c9-b788e9134e3a" x="285" y="90" width="260" height="25" fontSize="11.0">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<expression><![CDATA[$F{documento}]]></expression>
+			</element>
+			<element kind="textField" uuid="db6798f9-93cc-423c-a519-002296908080" x="10" y="140" width="260" height="25" fontSize="11.0" pattern="dd/MM/yyyy">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<expression><![CDATA[$F{fecha_nacimiento}]]></expression>
+			</element>
+			<element kind="textField" uuid="f9c49647-8851-47a8-a205-9f75eadbafbc" x="285" y="140" width="260" height="25" fontSize="11.0">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<expression><![CDATA[$F{telefono}]]></expression>
+			</element>
+			<element kind="textField" uuid="5b56c914-da5b-45da-8a5b-47e0f04aa675" x="10" y="190" width="535" height="25" fontSize="11.0">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<expression><![CDATA[$F{direccion}]]></expression>
+			</element>
+			<element kind="staticText" uuid="55a9f4c4-5ef7-489e-8cee-92643775d7ba" x="10" y="120" width="160" height="20" forecolor="#64748B" fontSize="11.0" bold="true">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<text><![CDATA[Fecha de nacimiento]]></text>
+			</element>
+			<element kind="staticText" uuid="0689273f-92e1-4093-b4c5-ba9945992327" x="10" y="70" width="260" height="20" forecolor="#64748B" fontSize="11.0" bold="true">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<text><![CDATA[Nombre Completo]]></text>
+			</element>
+			<element kind="staticText" uuid="11cb89a9-b65f-4eca-ac9b-1d3fa130282a" x="10" y="170" width="525" height="20" forecolor="#64748B" fontSize="11.0" bold="true">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<text><![CDATA[Direccion]]></text>
+			</element>
+			<element kind="staticText" uuid="7e5f417f-0a39-4946-a1af-887b464da128" x="285" y="120" width="260" height="20" forecolor="#64748B" fontSize="11.0" bold="true">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<text><![CDATA[Telefono]]></text>
+			</element>
+			<element kind="staticText" uuid="8d34608d-a301-487e-8f91-caa573c8a20a" x="285" y="70" width="260" height="20" forecolor="#64748B" fontSize="11.0" bold="true">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<text><![CDATA[Documento]]></text>
+			</element>
+			<element kind="staticText" uuid="7dbae27f-3920-4321-bac5-a530dc13f417" x="0" y="225" width="555" height="25" forecolor="#FFFFFF" backcolor="#163F55" mode="Opaque" fontSize="13.0" bold="true">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<text><![CDATA[Datos de la cita médica]]></text>
+			</element>
+			<element kind="textField" uuid="0b170e39-76ff-4b3c-97c5-a80b935e34d3" x="10" y="275" width="260" height="25" fontSize="11.0">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<expression><![CDATA[$F{medico}]]></expression>
+			</element>
+			<element kind="staticText" uuid="42052ebd-8390-453c-bbc2-8f86deba1bb4" x="10" y="255" width="260" height="20" forecolor="#64748B" fontSize="11.0" bold="true">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<text><![CDATA[Medico Asignado]]></text>
+			</element>
+			<element kind="textField" uuid="ecf87ad5-b2b6-437f-a235-7bf8afd7c779" x="285" y="275" width="260" height="25" fontSize="11.0">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<expression><![CDATA[$F{codigo_medico}]]></expression>
+			</element>
+			<element kind="staticText" uuid="03f9ef3d-5801-43ce-a566-04b2722b1d92" x="285" y="255" width="260" height="20" forecolor="#64748B" fontSize="11.0" bold="true">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<text><![CDATA[Codigo medico]]></text>
+			</element>
+			<element kind="textField" uuid="0f1f43fe-6d45-43e0-9eb7-89e39841b07c" x="10" y="325" width="260" height="25" fontSize="11.0">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<expression><![CDATA[$F{especialidad}]]></expression>
+			</element>
+			<element kind="staticText" uuid="aa0cb667-8c01-46ca-a55b-920a77b580d6" x="10" y="305" width="260" height="20" forecolor="#64748B" fontSize="11.0" bold="true">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<text><![CDATA[Especialidad]]></text>
+			</element>
+			<element kind="textField" uuid="9b41ebf4-2d44-4685-b8d7-cc5518a486c6" x="285" y="325" width="260" height="25" fontSize="11.0" pattern="dd/MM/yyyy HH:mm">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<expression><![CDATA[$F{fecha_hora}]]></expression>
+			</element>
+			<element kind="staticText" uuid="d808eedb-3b4f-4bfa-895c-7bcd9ce7cec3" x="285" y="305" width="260" height="20" forecolor="#64748B" fontSize="11.0" bold="true">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<text><![CDATA[Fecha y hora]]></text>
+			</element>
+			<element kind="textField" uuid="eed97f5e-467e-451b-b082-bfda36170e3a" x="10" y="375" width="260" height="25" fontSize="11.0">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<expression><![CDATA[$F{motivo}]]></expression>
+			</element>
+			<element kind="staticText" uuid="0a174bd0-4131-4954-aa9e-b3f6497faef5" x="10" y="355" width="535" height="20" forecolor="#64748B" fontSize="11.0" bold="true">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<text><![CDATA[Motivo de Consulta]]></text>
+			</element>
+			<element kind="textField" uuid="949dc2f1-147d-4f80-a88e-8827837b3421" x="10" y="425" width="535" height="25" fontSize="11.0">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<expression><![CDATA[$F{observaciones}]]></expression>
+			</element>
+			<element kind="staticText" uuid="d31ff036-fe33-40a2-829f-ee5f662a60b2" x="10" y="405" width="535" height="20" forecolor="#64748B" fontSize="11.0" bold="true">
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<text><![CDATA[Observaciones]]></text>
+			</element>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+	</detail>
+	<pageFooter height="47" splitType="Stretch">
+		<element kind="staticText" uuid="85329ba7-144e-4dd8-a1fd-e98c473fdb18" x="0" y="0" width="555" height="30" forecolor="#64748B" hTextAlign="Center">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<text><![CDATA[Departamento de Administración Hospitalaria — SIGAH]]></text>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</pageFooter>
+</jasperReport>
