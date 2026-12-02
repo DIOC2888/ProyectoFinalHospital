@@ -14,6 +14,7 @@ import org.example.proyectofinalhospital.dao.PacienteDAO;
 import org.example.proyectofinalhospital.model.Citas;
 import org.example.proyectofinalhospital.database.Sesion;
 import java.io.IOException;
+import java.util.Objects;
 
 public class DashboardController {
     @FXML
@@ -136,7 +137,7 @@ public class DashboardController {
     private void cerrarSesion(){
 
         try{Sesion.cerrar();
-            Parent root=FXMLLoader.load(getClass().getResource("LoginView.fxml"));
+            Parent root=FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/views/LoginView.fxml")));
             Stage stage=(Stage)contentArea.getScene().getWindow();
             stage.setScene(new javafx.scene.Scene(root));
             stage.setTitle("SIGAH - Iniciar sesión");
@@ -152,3 +153,5 @@ public class DashboardController {
         }
     }
 }
+
+
